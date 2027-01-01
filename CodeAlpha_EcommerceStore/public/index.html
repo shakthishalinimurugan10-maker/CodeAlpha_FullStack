@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — Simple E-commerce Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#" id="logo">🛒 ShopKart</a>
+  <div class="search-box">
+    <input id="search" type="search" placeholder="Search products…">
+  </div>
+  <nav class="nav">
+    <button class="nav-btn" id="nav-shop">Shop</button>
+    <button class="nav-btn hidden" id="nav-orders">My Orders</button>
+    <button class="nav-btn hidden" id="nav-admin">➕ Add Product</button>
+    <button class="nav-btn cart-btn" id="nav-cart">🛍️ Cart <span class="badge" id="cart-count">0</span></button>
+    <span id="auth-area"></span>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- Shop view -->
+  <section id="view-shop">
+    <div class="hero">
+      <h1>Everything you love, delivered.</h1>
+      <p>Browse the catalogue, add to cart and check out in seconds. Prices in ₹ (INR).</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <p class="muted" id="result-count"></p>
+    <div class="grid" id="product-grid"></div>
+    <p class="empty hidden" id="no-products">No products match your search.</p>
+  </section>
+
+  <!-- Orders view -->
+  <section id="view-orders" class="hidden">
+    <h2>📦 My Orders</h2>
+    <div id="orders-list"></div>
+    <p class="empty hidden" id="no-orders">You haven't placed any orders yet.</p>
+  </section>
+</main>
+
+<!-- Product detail modal -->
+<div class="overlay hidden" id="detail-overlay">
+  <div class="modal" id="detail-modal"></div>
+</div>
+
+<!-- Cart drawer -->
+<div class="overlay hidden" id="cart-overlay">
+  <aside class="drawer">
+    <div class="drawer-head"><h2>🛍️ Your Cart</h2><button class="icon-btn" id="cart-close">✕</button></div>
+    <div id="cart-items"></div>
+    <p class="empty hidden" id="cart-empty">Your cart is empty.</p>
+    <div class="cart-summary" id="cart-summary">
+      <div class="row"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <div class="row"><span>Delivery</span><strong class="free">FREE</strong></div>
+      <div class="row total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      <button class="btn primary big" id="checkout-btn">Place Order →</button>
+      <p class="muted small">Cash on delivery. Total is verified on the server.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Auth modal -->
+<div class="overlay hidden" id="auth-overlay">
+  <div class="modal small">
+    <button class="icon-btn modal-x" data-close="auth-overlay">✕</button>
+    <div class="tabs">
+      <button class="tab active" id="tab-login">Login</button>
+      <button class="tab" id="tab-register">Register</button>
+    </div>
+    <form id="login-form">
+      <label>Email<input type="email" id="login-email" required placeholder="demo@example.com"></label>
+      <label>Password<input type="password" id="login-password" required placeholder="••••••••"></label>
+      <button class="btn primary big" type="submit">Login</button>
+      <p class="muted small">Demo: demo@example.com / demo1234<br>Admin: admin@example.com / admin1234</p>
+    </form>
+    <form id="register-form" class="hidden">
+      <label>Name<input id="reg-name" required placeholder="Your name"></label>
+      <label>Email<input type="email" id="reg-email" required placeholder="you@example.com"></label>
+      <label>Password<input type="password" id="reg-password" required minlength="6" placeholder="At least 6 characters"></label>
+      <button class="btn primary big" type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin add-product modal -->
+<div class="overlay hidden" id="admin-overlay">
+  <div class="modal small">
+    <button class="icon-btn modal-x" data-close="admin-overlay">✕</button>
+    <h2>➕ Add Product <span class="tag">Admin</span></h2>
+    <form id="add-product-form">
+      <label>Product name<input id="ap-name" required placeholder="e.g. Bluetooth Speaker"></label>
+      <label>Description<textarea id="ap-desc" rows="3" placeholder="What makes it great?"></textarea></label>
+      <div class="two-col">
+        <label>Price (₹)<input type="number" id="ap-price" required min="0" step="0.01" placeholder="1499"></label>
+        <label>Stock<input type="number" id="ap-stock" min="0" value="10"></label>
+      </div>
+      <div class="two-col">
+        <label>Category<input id="ap-category" placeholder="Electronics" list="category-list"><datalist id="category-list"></datalist></label>
+        <label>Emoji icon<input id="ap-emoji" maxlength="4" placeholder="🔊"></label>
+      </div>
+      <button class="btn primary big" type="submit">Add product</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<footer class="footer">ShopKart — Simple E-commerce Store · CodeAlpha Full Stack Development · Node.js (zero dependencies) + SQLite</footer>
+<script src="app.js"></script>
+</body>
+</html>

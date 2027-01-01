@@ -1,0 +1,1 @@
+{"description":"Simple E-commerce Store - CodeAlpha Full Stack Development internship task. Zero dependencies, Node.js built-ins only.","engines":{"node":">=22"},"license":"MIT","main":"server.js","name":"codealpha-ecommerce-store","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
