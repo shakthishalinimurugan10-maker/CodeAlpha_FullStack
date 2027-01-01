@@ -1,0 +1,1 @@
+{"description":"CodeAlpha Full Stack Development internship task: Project Management Tool with auth, projects, members, kanban board, tasks and comments. Zero npm dependencies.","engines":{"node":">=22"},"license":"MIT","main":"server.js","name":"codealpha-project-management-tool","scripts":{"start":"node server.js"},"version":"1.0.0"}
