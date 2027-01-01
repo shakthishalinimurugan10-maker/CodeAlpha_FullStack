@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect — Social Media Platform</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" id="brand">💬 Connect</div>
+  <div class="top-actions" id="topActions"></div>
+</header>
+
+<main>
+  <!-- Auth view -->
+  <section id="authView" class="auth-wrap hidden">
+    <div class="auth-card">
+      <h1>Welcome to Connect</h1>
+      <p class="muted">Share posts, like, comment and follow people.</p>
+      <div class="tabs">
+        <button id="tabLogin" class="tab active">Login</button>
+        <button id="tabRegister" class="tab">Register</button>
+      </div>
+      <form id="authForm">
+        <label id="nameField" class="hidden">Name<input id="authName" autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+        <p id="authError" class="error"></p>
+        <button class="primary wide" id="authSubmit" type="submit">Login</button>
+      </form>
+      <p class="muted small">Demo account: <strong>demo@example.com</strong> / <strong>demo1234</strong></p>
+    </div>
+  </section>
+
+  <!-- App view -->
+  <section id="appView" class="layout hidden">
+    <div class="main-col">
+      <div id="profilePanel" class="card hidden"></div>
+
+      <div class="card composer">
+        <div class="row"><span class="avatar" id="composerAvatar">?</span>
+          <textarea id="composerText" rows="3" maxlength="1000" placeholder="What's happening?"></textarea></div>
+        <div class="row between"><span class="muted small" id="charCount">0 / 1000</span>
+          <button class="primary" id="postBtn">Post</button></div>
+        <p id="composerError" class="error"></p>
+      </div>
+
+      <h2 id="feedTitle">Feed</h2>
+      <div id="feed"></div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card" id="myCard"></div>
+      <div class="card">
+        <h3>People</h3>
+        <input id="peopleSearch" placeholder="Search people…" class="search">
+        <div id="people"></div>
+      </div>
+    </aside>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>

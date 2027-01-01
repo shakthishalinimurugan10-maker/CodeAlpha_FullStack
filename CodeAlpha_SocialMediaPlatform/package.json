@@ -1,0 +1,1 @@
+{"description":"CodeAlpha Full Stack Development — Social Media Platform (zero npm dependencies, Node.js built-ins only)","engines":{"node":">=22"},"license":"MIT","main":"server.js","name":"codealpha-social-media-platform","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
